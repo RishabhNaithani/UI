@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotics Market Opportunity Analysis Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Chart.js for the bar graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <style>
+        /* Custom font and base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Very light grey background */
+            transition: background-color 0.3s;
+        }
+        /* Style for the card shadows - more depth */
+        .card-shadow-deep {
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 5px 15px -5px rgba(0, 0, 0, 0.05);
+        }
+        /* Gradient for the header */
+        .header-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%); /* Deep Blue */
+        }
+        /* Icon styling */
+        .robot-icon {
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header Section -->
+    <header class="header-gradient text-white p-6 mb-8 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight flex items-center justify-center md:justify-start">
+                    <svg class="w-8 h-8 mr-3 robot-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6m0 0h14m-14 0h14m-14 0v-6a2 2 0 012-2h2a2 2 0 012 2v6m0 0v-6a2 2 0 012-2h2a2 2 0 012 2v6m0 0h-2M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2m14 0c0 1.105-1.343 2-3 2s-3-.895-3-2M19 8H5m14 0a3 3 0 01-3 3H8a3 3 0 01-3-3m14 0a3 3 0 00-3-3H8a3 3 0 00-3 3"></path></svg>
+                    Robotics Market Dashboard
+                </h1>
+                <p class="mt-1 text-blue-200 text-lg font-light">Comparative Analysis of TAM, SAM, and SOM for 32 Market Ideas</p>
+            </div>
+            <!-- Placeholder for quick stats/filters -->
+            <div class="mt-4 md:mt-0 flex space-x-4">
+                <div class="p-2 bg-white bg-opacity-10 rounded-lg text-sm font-semibold">Total Ideas: 32</div>
+                <div class="p-2 bg-white bg-opacity-10 rounded-lg text-sm font-semibold">Largest TAM: $18B</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+
+        <div id="ideas-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards will be dynamically inserted here -->
+        </div>
+
+    </main>
+
+    <script>
+        // Data parsed from the uploaded CSV/image. All values are converted to millions (M) for consistent charting scale.
+        const roboticsData = [
+            { id: 1, name: "Simple Security Patrol Robot", tam: 18000, sam: 3600, som: 36 },
+            { id: 2, name: "Autonomous Floor Inspection Robot", tam: 4500, sam: 900, som: 9 },
+            { id: 3, name: "Shelf-Scanning Robot", tam: 3000, sam: 600, som: 6 },
+            { id: 4, name: "Attendance + Visitor Logging Robot", tam: 800, sam: 160, som: 1.6 },
+            { id: 5, name: "Basic Delivery Robot (Hospitality)", tam: 1200, sam: 240, som: 2.4 },
+            { id: 6, name: "Robot Trash Collector", tam: 1500, sam: 300, som: 3 },
+            { id: 7, name: "Warehouse Bin-Moving Assistant", tam: 9000, sam: 1800, som: 18 },
+            { id: 8, name: "Solar Panel Cleaning Robot", tam: 640, sam: 128, som: 1.2 },
+            { id: 9, name: "Smart Irrigation Rover", tam: 16000, sam: 3200, som: 32 },
+            { id: 10, name: "School Helper Robot", tam: 500, sam: 100, som: 1 },
+            { id: 11, name: "Night Watchman (Factory)", tam: 18000, sam: 3600, som: 36 },
+            { id: 12, name: "Pipe/Drain Inspection Crawler", tam: 3000, sam: 600, som: 6 },
+            { id: 13, name: "Mini Robot Arm for Labs", tam: 200, sam: 40, som: 0.4 },
+            { id: 14, name: "Portable Inventory Counter", tam: 2000, sam: 400, som: 4 },
+            { id: 15, name: "Elderly Companion Rover", tam: 7700, sam: 1500, som: 15 },
+            { id: 16, name: "Hospital Wheelchair Puller", tam: 500, sam: 100, som: 1 },
+            { id: 17, name: "Gas Cylinder Carrier", tam: 1000, sam: 200, som: 2 },
+            { id: 18, name: "Campus Courier Robot", tam: 1000, sam: 200, som: 2 },
+            { id: 19, name: "Pharmacy Sorting Robot", tam: 2500, sam: 500, som: 5 },
+            { id: 20, name: "Parking Space Monitor", tam: 1500, sam: 300, som: 3 },
+            { id: 21, name: "Staircase Climbing Supply Bot", tam: 500, sam: 100, som: 1 },
+            { id: 22, name: "Robot Librarian Assistant", tam: 200, sam: 40, som: 0.4 },
+            { id: 23, name: "Construction Material Hauler", tam: 4000, sam: 800, som: 8 },
+            { id: 24, name: "Fire-Alert Rover (Factory)", tam: 2000, sam: 400, som: 4 },
+            { id: 25, name: "Kitchen Waste Collector", tam: 1200, sam: 240, som: 2.4 },
+            { id: 26, name: "Airport Trolley Herder", tam: 300, sam: 60, som: 0.6 },
+            { id: 27, name: "Plant Disease Scanning Robot", tam: 8000, sam: 1600, som: 16 },
+            { id: 28, name: "Hotel Smart Luggage Helper", tam: 600, sam: 120, som: 1.2 },
+            { id: 29, name: "Hospital Linen & Laundry Ass", tam: 1000, sam: 200, som: 2 },
+            { id: 30, name: "Smart Classroom Assistant", tam: 500, sam: 100, som: 1 },
+            { id: 31, name: "Follow-Me Shopping Cart", tam: 400, sam: 80, som: 0.8 },
+            { id: 32, name: "Night Lamp + Motion Sensor", tam: 2000, sam: 400, som: 4 },
+        ];
+
+        // Utility function to format numbers into B/M/K currency format
+        function formatValue(value) {
+            if (value >= 1000) {
+                // Billions
+                return '$' + (value / 1000).toFixed(1).replace(/\.0$/, '') + 'B';
+            }
+            if (value >= 1) {
+                // Millions
+                return '$' + Math.round(value).toLocaleString() + 'M';
+            }
+            // Thousands (K) - used for values like $400k (0.4M)
+            return '$' + Math.round(value * 1000).toLocaleString() + 'K';
+        }
+
+        // Function to create the HTML for a single idea card
+        function createIdeaCard(idea) {
+            const card = document.createElement('div');
+            // Enhanced card styling: rounded-2xl, stronger shadow, subtle gradient border
+            card.className = 'bg-white rounded-2xl p-5 card-shadow-deep hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 flex flex-col h-full border-t-4 border-blue-500';
+            
+            // Determine highlight color based on SOM size
+            let somColor = 'bg-green-100 text-green-700';
+            if (idea.som >= 15) {
+                somColor = 'bg-teal-100 text-teal-700 font-bold'; // Highlight high SOM
+            }
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-3">
+                    <h2 class="text-lg font-extrabold text-gray-800 leading-snug">${idea.name}</h2>
+                </div>
+
+                <!-- Metrics Chips -->
+                <div class="grid grid-cols-3 gap-2 text-center mb-4 text-xs">
+                    <div class="p-2 rounded-lg bg-red-50 text-red-600 border border-red-200">
+                        <span class="block font-semibold">TAM</span> 
+                        <span class="block text-sm md:text-md font-extrabold">${formatValue(idea.tam)}</span>
+                    </div>
+                    <div class="p-2 rounded-lg bg-yellow-50 text-yellow-600 border border-yellow-200">
+                        <span class="block font-semibold">SAM</span> 
+                        <span class="block text-sm md:text-md font-extrabold">${formatValue(idea.sam)}</span>
+                    </div>
+                    <div class="p-2 rounded-lg ${somColor} border-green-200 border">
+                        <span class="block font-semibold">SOM</span> 
+                        <span class="block text-sm md:text-md font-extrabold">${formatValue(idea.som)}</span>
+                    </div>
+                </div>
+
+                <!-- Chart container for the graph -->
+                <div class="relative flex-grow h-44 mt-2 p-1 bg-gray-50 rounded-lg">
+                    <canvas id="chart-${idea.id}" class="w-full h-full"></canvas>
+                </div>
+                <p class="text-right mt-2 text-xs text-gray-400">Values in Millions (M)</p>
+            `;
+            return card;
+        }
+
+        // Function to render the Chart.js bar graph
+        function renderChart(idea) {
+            const ctx = document.getElementById(`chart-${idea.id}`).getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['TAM', 'SAM', 'SOM'],
+                    datasets: [{
+                        label: 'Market Value (M)',
+                        data: [idea.tam, idea.sam, idea.som],
+                        backgroundColor: [
+                            'rgba(31, 41, 55, 0.9)',    // Dark Grey for TAM
+                            'rgba(59, 130, 246, 0.9)',  // Blue for SAM
+                            'rgba(16, 185, 129, 0.9)'   // Teal/Green for SOM (Target)
+                        ],
+                        borderColor: [
+                            'rgb(31, 41, 55)',
+                            'rgb(59, 130, 246)',
+                            'rgb(16, 185, 129)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, 
+                    indexAxis: 'y', // Horizontal bars
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 40, 90, 0.8)', // Darker tooltip background
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    // Custom tooltip formatting to show B/M/K correctly
+                                    return `${context.label}: ${formatValue(context.parsed.x)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#4b5563', // Grey text color
+                                callback: function(value, index, values) {
+                                    // Custom axis label formatting
+                                    return formatValue(value).replace('$', ''); // Remove $ for axis
+                                }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#4b5563', // Grey text color
+                                font: { weight: 'bold' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Main function to initialize the dashboard
+        function initDashboard() {
+            const container = document.getElementById('ideas-container');
+
+            // 1. Sort the data by TAM descending (to prioritize largest markets)
+            const sortedData = [...roboticsData].sort((a, b) => b.tam - a.tam);
+
+            // 2. Iterate through data, create card, and append to container
+            sortedData.forEach(idea => {
+                const card = createIdeaCard(idea);
+                container.appendChild(card);
+            });
+
+            // 3. Render charts AFTER all cards are in the DOM
+            // Use setTimeout to ensure the DOM has fully rendered the canvases
+            setTimeout(() => {
+                sortedData.forEach(idea => {
+                    renderChart(idea);
+                });
+            }, 50); 
+        }
+
+        // Start the application when the window loads
+        window.onload = initDashboard;
+
+    </script>
+</body>
+</html>
